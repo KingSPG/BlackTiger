@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Workshop CMS Desktop v6.9.0</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      width: 100%;
+      height: 100%;
+      background: #070b14;
+      color: #e2e8f0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      overflow: hidden;
+    }
+    .bar {
+      height: 40px;
+      background: #0b1120;
+      border-bottom: 1px solid #1e293b;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 10px;
+      -webkit-app-region: drag;
+      user-select: none;
+    }
+    .left, .center, .right {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .no-drag { -webkit-app-region: no-drag; }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding-right: 10px;
+      border-right: 1px solid #1e293b;
+      font-size: 12px;
+      font-weight: 700;
+      color: #f8fafc;
+      letter-spacing: 0.03em;
+    }
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #38bdf8;
+      box-shadow: 0 0 8px rgba(56, 189, 248, 0.7);
+    }
+    .ver {
+      font-size: 10px;
+      color: #64748b;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+    button {
+      background: transparent;
+      border: 1px solid transparent;
+      color: #cbd5e1;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 4px 9px;
+      border-radius: 6px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: background 0.15s, color 0.15s, border-color 0.15s;
+    }
+    button:hover {
+      background: #1e293b;
+      color: #ffffff;
+    }
+    button.active {
+      background: rgba(14, 165, 233, 0.16);
+      border-color: rgba(56, 189, 248, 0.35);
+      color: #38bdf8;
+    }
+    button.tunnel-on {
+      background: rgba(16, 185, 129, 0.16);
+      border-color: rgba(52, 211, 153, 0.38);
+      color: #34d399;
+    }
+    .win-btn {
+      width: 28px;
+      height: 26px;
+      justify-content: center;
+      padding: 0;
+      font-size: 12px;
+    }
+    .win-close:hover {
+      background: #dc2626;
+      color: #ffffff;
+    }
+  </style>
+</head>
+<body>
+  <div class="bar">
+    <div class="left">
+      <div class="brand">
+        <span class="dot"></span>
+        <span>WORKSHOP CMS</span>
+        <span class="ver" id="portLabel">v6.9.0</span>
+      </div>
+      <button class="no-drag" id="navSite" title="Open Hosted Website">Website</button>
+      <button class="no-drag active" id="navAdmin" title="Open Workshop Admin">Admin</button>
+      <button class="no-drag" id="navAi" title="Open AI Studio">AI Studio</button>
+      <button class="no-drag" id="btnReload" title="Reload View">Reload</button>
+    </div>
+
+    <div class="right no-drag">
+      <button id="btnTunnel" title="Start / Stop Worldwide Tunnel">Tunnel: Offline</button>
+      <button id="btnData" title="Open Local Data Folder">Data Folder</button>
+      <button id="btnDev" title="Toggle Inspector DevTools">DevTools</button>
+      <button class="win-btn" id="btnMin" title="Minimize">&#8211;</button>
+      <button class="win-btn" id="btnMax" title="Maximize / Restore">&#9723;</button>
+      <button class="win-btn win-close" id="btnClose" title="Close">&#10005;</button>
+    </div>
+  </div>
+  <script>
+    const ws = window.workshopShell;
+    const navSite = document.getElementById('navSite');
+    const navAdmin = document.getElementById('navAdmin');
+    const navAi = document.getElementById('navAi');
+    const btnTunnel = document.getElementById('btnTunnel');
+    const portLabel = document.getElementById('portLabel');
+    const btnMax = document.getElementById('btnMax');
+
+    function setActive(which) {
+      navSite.classList.toggle('active', which === 'site');
+      navAdmin.classList.toggle('active', which === 'admin');
+      navAi.classList.toggle('active', which === 'ai');
+    }
+
+    navSite.addEventListener('click', () => { setActive('site'); ws.navigate('site'); });
+    navAdmin.addEventListener('click', () => { setActive('admin'); ws.navigate('admin'); });
+    navAi.addEventListener('click', () => { setActive('ai'); ws.navigate('ai'); });
+    document.getElementById('btnReload').addEventListener('click', () => ws.reloadView());
+    btnTunnel.addEventListener('click', () => ws.toggleTunnel());
+    document.getElementById('btnData').addEventListener('click', () => ws.openDataDir());
+    document.getElementById('btnDev').addEventListener('click', () => ws.toggleDevTools());
+    document.getElementById('btnMin').addEventListener('click', () => ws.minimize());
+    btnMax.addEventListener('click', () => ws.maximizeToggle());
+    document.getElementById('btnClose').addEventListener('click', () => ws.close());
+
+    ws.onState((st) => {
+      if (st.port) portLabel.textContent = `v6.9.0 · :${st.port}`;
+      if (typeof st.tunnelActive === 'boolean') {
+        btnTunnel.textContent = st.tunnelActive ? 'Tunnel: ACTIVE' : 'Tunnel: Offline';
+        btnTunnel.classList.toggle('tunnel-on', st.tunnelActive);
+      }
+      if (typeof st.maximized === 'boolean') {
+        btnMax.innerHTML = st.maximized ? '&#10064;' : '&#9723;';
+      }
+      if (st.route) {
+        if (st.route.includes('/ws-admin/ai-studio')) setActive('ai');
+        else if (st.route.includes('/ws-admin')) setActive('admin');
+        else setActive('site');
+      }
+    });
+  </script>
+</body>
+</html>

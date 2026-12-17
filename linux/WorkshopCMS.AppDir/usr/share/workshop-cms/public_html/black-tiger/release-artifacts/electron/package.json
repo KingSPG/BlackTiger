@@ -1,0 +1,9 @@
+{
+  "name": "black-tiger-desktop",
+  "version": "4.0.0",
+  "description": "BLACK TIGER Unified AI Cybersecurity & Ethical Hacking Desktop Shell",
+  "main": "main.cjs",
+  "scripts": {
+    "start": "electron ."
+  }
+}

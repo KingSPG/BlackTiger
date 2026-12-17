@@ -1,0 +1,6 @@
+{
+  "name": "workshop-cms-desktop",
+  "version": "6.9.0",
+  "description": "Workshop CMS Desktop & Worldwide Self-Hosting Suite (Electron v45.7.0)",
+  "main": "main.cjs"
+}

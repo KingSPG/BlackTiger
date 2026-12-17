@@ -1,0 +1,1175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BLACK TIGER &amp; Workshop CMS — Open-Source Desktop Suite</title>
+  <meta name="description" content="Official GitHub open-source release hub for BLACK TIGER Cyber OS and Workshop CMS cross-platform desktop installers for Windows, macOS, and Linux." />
+  <meta property="og:title" content="BLACK TIGER &amp; Workshop CMS — Open-Source Desktop Suite" />
+  <meta property="og:description" content="Download native installers, portable launchers, and reproducible open-source build pipelines for Windows, macOS, and Linux." />
+  <meta property="og:image" content="./assets/desktop-hero.jpg" />
+  <meta property="og:type" content="website" />
+  <link rel="icon" type="image/png" href="./assets/blacktiger-logo.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-canvas: #090b0f;
+      --bg-surface: #11151d;
+      --bg-surface-elevated: #161b25;
+      --border-hairline: rgba(255, 255, 255, 0.08);
+      --border-strong: rgba(255, 255, 255, 0.16);
+      --text-primary: #f8fafc;
+      --text-secondary: #cbd5e1;
+      --text-muted: #94a3b8;
+      --accent: #f59e0b;
+      --accent-hover: #d97706;
+      --accent-ink: #090b0f;
+      --radius-lg: 14px;
+      --radius-md: 10px;
+      --radius-sm: 6px;
+      --ease-settle: cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background: var(--bg-canvas);
+      color: var(--text-primary);
+      font-family: 'DM Sans', system-ui, -apple-system, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body {
+      margin: 0;
+      font-size: 15px;
+      line-height: 1.6;
+      background: var(--bg-canvas);
+      color: var(--text-primary);
+    }
+
+    h1, h2, h3, h4 {
+      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+      letter-spacing: -0.025em;
+      margin: 0;
+      color: var(--text-primary);
+      text-wrap: balance;
+    }
+
+    .mono {
+      font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+
+    a:focus-visible,
+    button:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Three-Zone Top Bar Contract */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(9, 11, 15, 0.88);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border-hairline);
+    }
+
+    .topbar-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 32px;
+      height: 64px;
+    }
+
+    .brand-wordmark {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 17px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--text-primary);
+      text-decoration: none;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .topbar-nav {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+    }
+
+    .topbar-link {
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--text-secondary);
+      text-decoration: none;
+      white-space: nowrap;
+      flex-shrink: 0;
+      padding: 6px 0;
+      border-bottom: 1px solid transparent;
+      transition: color 160ms var(--ease-settle), border-color 160ms var(--ease-settle);
+    }
+
+    .topbar-link:hover {
+      color: var(--text-primary);
+      border-bottom-color: var(--accent);
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 40px;
+      padding: 8px 18px;
+      border-radius: var(--radius-md);
+      background: var(--accent);
+      color: var(--accent-ink);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 13.5px;
+      font-weight: 700;
+      text-decoration: none;
+      border: 1px solid var(--accent);
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: background-color 160ms var(--ease-settle), transform 160ms var(--ease-settle);
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-hover);
+      border-color: var(--accent-hover);
+    }
+
+    .btn-primary:active {
+      transform: translateY(1px);
+    }
+
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 40px;
+      padding: 8px 18px;
+      border-radius: var(--radius-md);
+      background: transparent;
+      color: var(--text-primary);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 13.5px;
+      font-weight: 600;
+      text-decoration: none;
+      border: 1px solid var(--border-strong);
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: border-color 160ms var(--ease-settle), background-color 160ms var(--ease-settle);
+    }
+
+    .btn-secondary:hover {
+      background: rgba(255, 255, 255, 0.04);
+      border-color: rgba(255, 255, 255, 0.28);
+    }
+
+    /* Hero Section */
+    .hero {
+      padding: 64px 0 48px;
+      border-bottom: 1px solid var(--border-hairline);
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 48px;
+      align-items: stretch;
+    }
+
+    .hero-copy {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .hero-meta {
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-bottom: 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .hero-title {
+      font-size: clamp(2.25rem, 4vw, 3.5rem);
+      font-weight: 800;
+      line-height: 1.08;
+      margin-bottom: 20px;
+      letter-spacing: -0.03em;
+    }
+
+    .hero-desc {
+      font-size: 16px;
+      line-height: 1.65;
+      color: var(--text-secondary);
+      max-width: 60ch;
+      margin: 0 0 28px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .hero-media {
+      position: relative;
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      border: 1px solid var(--border-hairline);
+      background: var(--bg-surface);
+      min-height: 320px;
+    }
+
+    .hero-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .hero-media-fallback {
+      position: absolute;
+      inset: 0;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      gap: 12px;
+      padding: 24px;
+      background: linear-gradient(135deg, #11151d 0%, #090b0f 100%);
+      color: var(--text-secondary);
+      text-align: center;
+    }
+
+    /* Full-width Proof Metrics Strip */
+    .metrics-strip {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 24px;
+      padding-top: 40px;
+      margin-top: 48px;
+      border-top: 1px solid var(--border-hairline);
+    }
+
+    .metric-val {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 28px;
+      font-weight: 800;
+      color: var(--text-primary);
+      line-height: 1.15;
+    }
+
+    .metric-label {
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+
+    /* Section Architecture */
+    .section {
+      padding: 64px 0;
+      border-bottom: 1px solid var(--border-hairline);
+    }
+
+    .section-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 24px;
+      margin-bottom: 36px;
+    }
+
+    .section-title {
+      font-size: clamp(1.5rem, 2.5vw, 2.15rem);
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .section-sub {
+      font-size: 15px;
+      color: var(--text-muted);
+      max-width: 65ch;
+      margin: 0;
+    }
+
+    /* Segmented OS Filter Controls */
+    .filter-bar {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 4px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-md);
+      flex-wrap: wrap;
+    }
+
+    .filter-btn {
+      min-height: 36px;
+      padding: 6px 14px;
+      border-radius: 7px;
+      border: 0;
+      background: transparent;
+      color: var(--text-secondary);
+      font-family: 'DM Sans', sans-serif;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: background-color 150ms var(--ease-settle), color 150ms var(--ease-settle);
+    }
+
+    .filter-btn:hover {
+      color: var(--text-primary);
+    }
+
+    .filter-btn.is-active {
+      background: var(--accent);
+      color: var(--accent-ink);
+    }
+
+    /* Software Catalog Table & Cards */
+    .catalog-wrap {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-lg);
+      overflow-x: auto;
+    }
+
+    table.catalog-table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-variant-numeric: tabular-nums;
+    }
+
+    table.catalog-table th {
+      padding: 14px 18px;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--text-muted);
+      border-bottom: 1px solid var(--border-hairline);
+      white-space: nowrap;
+    }
+
+    table.catalog-table td {
+      padding: 16px 18px;
+      border-bottom: 1px solid var(--border-hairline);
+      vertical-align: middle;
+    }
+
+    table.catalog-table tbody tr:last-child td {
+      border-bottom: none;
+    }
+
+    table.catalog-table tbody tr:hover {
+      background: rgba(255, 255, 255, 0.02);
+    }
+
+    .pkg-name {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--text-primary);
+      display: block;
+    }
+
+    .pkg-meta {
+      font-size: 12.5px;
+      color: var(--text-muted);
+      margin-top: 2px;
+      display: block;
+    }
+
+    .table-action {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 36px;
+      padding: 6px 14px;
+      border-radius: 7px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-surface-elevated);
+      color: var(--text-primary);
+      font-size: 12.5px;
+      font-weight: 600;
+      text-decoration: none;
+      white-space: nowrap;
+      transition: border-color 150ms var(--ease-settle), background-color 150ms var(--ease-settle);
+    }
+
+    .table-action:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    /* Bento Capabilities Split */
+    .bento-grid {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: 20px;
+    }
+
+    .bento-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-lg);
+      padding: 28px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .span-7 { grid-column: span 7; }
+    .span-5 { grid-column: span 5; }
+    .span-6 { grid-column: span 6; }
+    .span-4 { grid-column: span 4; }
+    .span-8 { grid-column: span 8; }
+
+    .bento-kicker {
+      font-size: 12.5px;
+      color: var(--text-muted);
+      margin-bottom: 10px;
+    }
+
+    .bento-title {
+      font-size: 20px;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+
+    .bento-body {
+      font-size: 14.5px;
+      color: var(--text-secondary);
+      margin: 0 0 20px;
+    }
+
+    .bento-list {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      display: grid;
+      gap: 10px;
+      font-size: 13.5px;
+      color: var(--text-secondary);
+    }
+
+    .bento-list li {
+      padding-top: 10px;
+      border-top: 1px solid var(--border-hairline);
+    }
+
+    .bento-media {
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      border: 1px solid var(--border-hairline);
+      background: var(--bg-canvas);
+      aspect-ratio: 4 / 3;
+    }
+
+    .bento-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    /* CLI & Checksums Blocks */
+    .cmd-list {
+      display: grid;
+      gap: 16px;
+    }
+
+    .cmd-box {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-md);
+      padding: 16px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .cmd-label {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      margin-bottom: 4px;
+    }
+
+    .cmd-code {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 13px;
+      color: var(--text-primary);
+      word-break: break-all;
+    }
+
+    .copy-btn {
+      min-height: 36px;
+      padding: 6px 14px;
+      border-radius: 7px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-surface-elevated);
+      color: var(--text-primary);
+      font-family: 'DM Sans', sans-serif;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: border-color 150ms var(--ease-settle), color 150ms var(--ease-settle);
+    }
+
+    .copy-btn:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .copy-btn.is-copied {
+      border-color: #22c55e;
+      color: #4ade80;
+    }
+
+    /* Quiet Footer */
+    .footer {
+      padding: 48px 0;
+      color: var(--text-muted);
+      font-size: 13.5px;
+    }
+
+    .footer-grid {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 24px;
+    }
+
+    .footer-links a {
+      color: var(--text-secondary);
+      text-decoration: none;
+    }
+
+    .footer-links a:hover {
+      color: var(--text-primary);
+    }
+
+    @media (max-width: 960px) {
+      .hero-grid {
+        grid-template-columns: 1fr;
+      }
+      .metrics-strip {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .span-7, .span-5, .span-6, .span-4, .span-8 {
+        grid-column: span 12;
+      }
+    }
+
+    @media (max-width: 720px) {
+      .topbar-nav {
+        display: none;
+      }
+      .topbar-inner {
+        height: 56px;
+      }
+      .metrics-strip {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      * { transition: none !important; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a href="#top" class="brand-wordmark">BLACK TIGER</a>
+
+      <nav class="topbar-nav" aria-label="Primary Navigation">
+        <a href="#catalog" class="topbar-link">Software</a>
+        <a href="#architecture" class="topbar-link">Platforms</a>
+        <a href="#build" class="topbar-link">Build Source</a>
+        <a href="#checksums" class="topbar-link">Checksums</a>
+        <a href="#license" class="topbar-link">Open Source</a>
+      </nav>
+
+      <a href="#catalog" class="btn-primary">Download Suite</a>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="container">
+        <div class="hero-grid">
+          <div class="hero-copy">
+            <div class="hero-meta">
+              <span>Open Source Release</span>
+              <span aria-hidden="true">&middot;</span>
+              <span>Windows, macOS &amp; Linux</span>
+              <span aria-hidden="true">&middot;</span>
+              <span>GPLv2+ / GPLv3+</span>
+            </div>
+
+            <h1 class="hero-title">Cross-Platform Cybersecurity &amp; Self-Hosting Desktop Suite.</h1>
+
+            <p class="hero-desc">
+              Every installer, native executable, desktop controller, and build specification inside the
+              <span class="mono">Desktop/</span> directory is released openly on GitHub. Audit the source, rebuild installers locally, or run native packages for BLACK TIGER v4.0.0 and Workshop CMS v6.9.0 across Windows, macOS, and Linux.
+            </p>
+
+            <div class="hero-actions">
+              <a href="#catalog" class="btn-primary">Browse All Software</a>
+              <a href="https://github.com/biswakosh/BLACK-TIGER" target="_blank" rel="noopener" class="btn-secondary">View on GitHub</a>
+            </div>
+          </div>
+
+          <div class="hero-media">
+            <img
+              src="./assets/desktop-hero.jpg"
+              alt="BLACK TIGER and Workshop CMS workstation displaying cross-platform desktop installers and cybersecurity terminal"
+              referrerpolicy="no-referrer"
+              onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+            />
+            <div class="hero-media-fallback">
+              <img src="./assets/blacktiger-logo.png" alt="BLACK TIGER Emblem" width="64" height="64" referrerpolicy="no-referrer" />
+              <div class="mono">BLACK TIGER &amp; Workshop CMS Open-Source Desktop Suite</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="metrics-strip tabular-nums">
+          <div>
+            <div class="metric-val">12</div>
+            <div class="metric-label">Open-source desktop installers &amp; launchers</div>
+          </div>
+          <div>
+            <div class="metric-val">3 OS</div>
+            <div class="metric-label">Native Windows x64, macOS DMG &amp; Linux DEB / AppImage</div>
+          </div>
+          <div>
+            <div class="metric-val">100%</div>
+            <div class="metric-label">Reproducible specs &amp; zero-pip Python controller source</div>
+          </div>
+          <div>
+            <div class="metric-val">SHA-256</div>
+            <div class="metric-label">Cryptographically verified binary release manifests</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="catalog" class="section">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2 class="section-title">01. Complete Open-Source Desktop Catalog</h2>
+            <p class="section-sub">Filter every executable, setup wizard, disk image, and source launcher published in <span class="mono">Desktop/</span>.</p>
+          </div>
+
+          <div class="filter-bar" role="tablist" aria-label="Filter software by platform">
+            <button type="button" class="filter-btn is-active" data-filter="all">All Platforms</button>
+            <button type="button" class="filter-btn" data-filter="windows">Windows</button>
+            <button type="button" class="filter-btn" data-filter="macos">macOS</button>
+            <button type="button" class="filter-btn" data-filter="linux">Linux</button>
+            <button type="button" class="filter-btn" data-filter="source">Source &amp; Shell</button>
+          </div>
+        </div>
+
+        <div class="catalog-wrap">
+          <table class="catalog-table">
+            <thead>
+              <tr>
+                <th>Software Package</th>
+                <th>Platform</th>
+                <th>Format</th>
+                <th>Size</th>
+                <th>Version</th>
+                <th>License</th>
+                <th>Download / Source</th>
+              </tr>
+            </thead>
+            <tbody id="catalog-tbody">
+              <tr data-platform="windows">
+                <td>
+                  <span class="pkg-name">BLACK TIGER Full Setup Installer</span>
+                  <span class="pkg-meta">Cyber OS core, BTCL Shell (5,348 prompts), GNU Wget v1.25.0 &amp; Watchdog</span>
+                </td>
+                <td>Windows x64</td>
+                <td class="mono">NSIS .exe</td>
+                <td>13 MB</td>
+                <td class="mono">v4.0.0</td>
+                <td>GPLv2+ / Open Source</td>
+                <td><a class="table-action download-link" data-rel="BLACK-TIGER-Setup-4.0.0-x64.exe" href="https://github.com/biswakosh/BLACK-TIGER/releases">Download Setup</a></td>
+              </tr>
+              <tr data-platform="windows">
+                <td>
+                  <span class="pkg-name">BLACK TIGER Portable Launcher</span>
+                  <span class="pkg-meta">Zero-install Win64 GUI executable for rapid field diagnostics &amp; Wget mirroring</span>
+                </td>
+                <td>Windows x64</td>
+                <td class="mono">Portable .exe</td>
+                <td>13 MB</td>
+                <td class="mono">v4.0.0</td>
+                <td>GPLv2+ / Open Source</td>
+                <td><a class="table-action download-link" data-rel="BLACK-TIGER.exe" href="https://github.com/biswakosh/BLACK-TIGER/releases">Download Binary</a></td>
+              </tr>
+              <tr data-platform="windows">
+                <td>
+                  <span class="pkg-name">Workshop CMS Windows Setup</span>
+                  <span class="pkg-meta">Self-contained 64-bit setup with bundled Python 3.12 runtime &amp; SQL engines</span>
+                </td>
+                <td>Windows x64</td>
+                <td class="mono">Setup .exe</td>
+                <td>26 MB</td>
+                <td class="mono">v6.9.0</td>
+                <td>GPLv2+</td>
+                <td><a class="table-action download-link" data-rel="windows/Workshop-CMS-Setup-6.9.0-x64.exe" href="https://github.com/biswakosh/Workshop/releases">Download Setup</a></td>
+              </tr>
+              <tr data-platform="windows">
+                <td>
+                  <span class="pkg-name">Workshop CMS Native Launcher</span>
+                  <span class="pkg-meta">Compact desktop launcher alongside PowerShell &amp; batch 1-click scripts</span>
+                </td>
+                <td>Windows x64</td>
+                <td class="mono">Win64 .exe</td>
+                <td>266 KB</td>
+                <td class="mono">v6.9.0</td>
+                <td>GPLv2+</td>
+                <td><a class="table-action download-link" data-rel="windows/WorkshopCMS.exe" href="https://github.com/biswakosh/Workshop/releases">Download Binary</a></td>
+              </tr>
+              <tr data-platform="macos">
+                <td>
+                  <span class="pkg-name">Workshop CMS Apple Disk Image</span>
+                  <span class="pkg-meta">Universal macOS disk image wrapping Workshop CMS.app &amp; local database stack</span>
+                </td>
+                <td>macOS</td>
+                <td class="mono">.dmg</td>
+                <td>18 MB</td>
+                <td class="mono">v6.9.0</td>
+                <td>GPLv2+</td>
+                <td><a class="table-action download-link" data-rel="macos/Workshop-CMS-6.9.0-macOS.dmg" href="https://github.com/biswakosh/Workshop/releases">Download DMG</a></td>
+              </tr>
+              <tr data-platform="macos">
+                <td>
+                  <span class="pkg-name">macOS App Bundle &amp; Installer Script</span>
+                  <span class="pkg-meta">Native Info.plist bundle, macOS PyInstaller spec &amp; install_macos.command</span>
+                </td>
+                <td>macOS</td>
+                <td class="mono">.app / .sh</td>
+                <td>Bundle</td>
+                <td class="mono">v6.9.0</td>
+                <td>GPLv2+</td>
+                <td><a class="table-action" href="https://github.com/biswakosh/Workshop/tree/main/Desktop/macos" target="_blank" rel="noopener">Inspect Source</a></td>
+              </tr>
+              <tr data-platform="linux">
+                <td>
+                  <span class="pkg-name">Workshop CMS Debian / Ubuntu Package</span>
+                  <span class="pkg-meta">System package with desktop menu integration for Debian, Ubuntu &amp; Kali Linux</span>
+                </td>
+                <td>Linux amd64</td>
+                <td class="mono">.deb</td>
+                <td>29 MB</td>
+                <td class="mono">v6.9.0</td>
+                <td>GPLv2+</td>
+                <td><a class="table-action download-link" data-rel="linux/workshop-cms_6.9.0_amd64.deb" href="https://github.com/biswakosh/Workshop/releases">Download DEB</a></td>
+              </tr>
+              <tr data-platform="linux">
+                <td>
+                  <span class="pkg-name">Workshop CMS Portable AppImage</span>
+                  <span class="pkg-meta">Distribution-independent portable Linux executable with unpacked AppDir source</span>
+                </td>
+                <td>Linux x86_64</td>
+                <td class="mono">.AppImage</td>
+                <td>6.9 MB</td>
+                <td class="mono">v6.9.0</td>
+                <td>GPLv2+</td>
+                <td><a class="table-action download-link" data-rel="linux/WorkshopCMS-6.9.0-x86_64.AppImage" href="https://github.com/biswakosh/Workshop/releases">Download AppImage</a></td>
+              </tr>
+              <tr data-platform="linux">
+                <td>
+                  <span class="pkg-name">Native Linux ELF Executable</span>
+                  <span class="pkg-meta">Minimal compiled Linux binary plus install_linux.sh cross-distro helper</span>
+                </td>
+                <td>Linux x86_64</td>
+                <td class="mono">ELF Binary</td>
+                <td>17 KB</td>
+                <td class="mono">v6.9.0</td>
+                <td>GPLv2+</td>
+                <td><a class="table-action download-link" data-rel="linux/workshop-cms" href="https://github.com/biswakosh/Workshop/releases">Download ELF</a></td>
+              </tr>
+              <tr data-platform="source">
+                <td>
+                  <span class="pkg-name">Python Desktop Controller</span>
+                  <span class="pkg-meta">Unified controller with hard-disk workspace setup, Tkinter GUI &amp; --worldwide tunnel</span>
+                </td>
+                <td>All Platforms</td>
+                <td class="mono">workshop_desktop.py</td>
+                <td>15 KB</td>
+                <td class="mono">v6.9.0</td>
+                <td>GPLv2+</td>
+                <td><a class="table-action download-link" data-rel="workshop_desktop.py" href="https://github.com/biswakosh/Workshop/blob/main/Desktop/workshop_desktop.py">View Source</a></td>
+              </tr>
+              <tr data-platform="source">
+                <td>
+                  <span class="pkg-name">Electron Desktop Shell</span>
+                  <span class="pkg-meta">Frameless Chromium desktop shell (shell.html, splash.html, package.json)</span>
+                </td>
+                <td>All Platforms</td>
+                <td class="mono">Electron Source</td>
+                <td>Source</td>
+                <td class="mono">v6.9.0</td>
+                <td>GPLv2+</td>
+                <td><a class="table-action" href="https://github.com/biswakosh/Workshop/tree/main/Desktop/electron_shell" target="_blank" rel="noopener">Browse Folder</a></td>
+              </tr>
+              <tr data-platform="source">
+                <td>
+                  <span class="pkg-name">Unified Multi-OS Build Orchestrator</span>
+                  <span class="pkg-meta">Builds Windows, macOS, and Linux native packages directly from open source</span>
+                </td>
+                <td>All Platforms</td>
+                <td class="mono">build_all.py</td>
+                <td>1.8 KB</td>
+                <td class="mono">v6.9.0</td>
+                <td>GPLv2+</td>
+                <td><a class="table-action download-link" data-rel="build_all.py" href="https://github.com/biswakosh/Workshop/blob/main/Desktop/build_all.py">View Builder</a></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section id="architecture" class="section">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2 class="section-title">02. Open-Source Architecture &amp; Capabilities</h2>
+            <p class="section-sub">Engineered for transparent security auditing, local-first offline execution, and multi-OS distribution parity.</p>
+          </div>
+        </div>
+
+        <div class="bento-grid">
+          <div class="bento-card span-7">
+            <div>
+              <div class="bento-kicker">BLACK TIGER v4.0.0 &middot; Delowar Hossen Pathan (biswakosh)</div>
+              <h3 class="bento-title">Autonomous Security Operations &amp; GNU Wget Mirroring</h3>
+              <p class="bento-body">
+                The BLACK TIGER Windows packages bundle a self-healing Python backend, BTCL Command Shell with 5,348 security prompts and 56 master power prompts, native GNU Wget v1.25.0 recursive domain mirroring, and cryptographic provenance verification.
+              </p>
+            </div>
+            <ul class="bento-list">
+              <li>Offline-ready recursive HTTP/source mirroring saved to desktop directories (<span class="mono">wget.exe -r domain.com</span>)</li>
+              <li>Automated SQLite integrity verification and self-healing watchdog diagnostics</li>
+              <li>Clean Python + React control center accessible directly on localhost without cloud dependencies</li>
+            </ul>
+          </div>
+
+          <div class="bento-card span-5">
+            <div class="bento-media">
+              <img
+                src="./assets/cross-platform.jpg"
+                alt="Cross-platform native packaging targets for Windows, macOS, and Linux"
+                referrerpolicy="no-referrer"
+                onerror="this.style.display='none';"
+              />
+            </div>
+            <div style="margin-top: 20px;">
+              <h3 class="bento-title">True Multi-OS Native Packaging</h3>
+              <p class="bento-body" style="margin-bottom: 0;">
+                Every target uses native OS packaging standards: NSIS &amp; Inno Setup on Windows, Universal `.app` + `.dmg` on macOS, and `.deb` + portable `.AppImage` on Linux.
+              </p>
+            </div>
+          </div>
+
+          <div class="bento-card span-6">
+            <div>
+              <div class="bento-kicker">Workshop CMS v6.9.0 &middot; Self-Hosting Desktop Engine</div>
+              <h3 class="bento-title">Local Storage &amp; Worldwide Tunnel Publishing</h3>
+              <p class="bento-body">
+                Run isolated web projects, polyglot <span class="mono">public_html</span> stacks, and SQL databases locally with one click, or pass <span class="mono">--worldwide</span> to publish live applications securely over Wi-Fi tunnels.
+              </p>
+            </div>
+            <ul class="bento-list">
+              <li>Windows storage: <span class="mono">%LOCALAPPDATA%\WorkshopCMS</span></li>
+              <li>macOS storage: <span class="mono">~/Library/Application Support/WorkshopCMS</span></li>
+              <li>Linux storage: <span class="mono">~/.local/share/workshop-cms</span></li>
+            </ul>
+          </div>
+
+          <div class="bento-card span-6">
+            <div>
+              <div class="bento-kicker">Open-Source Auditing &amp; Spec Transparency</div>
+              <h3 class="bento-title">Full Packaging Definitions Included</h3>
+              <p class="bento-body">
+                Zero opaque binary blobs without source recipes. Modify <span class="mono">.spec</span>, <span class="mono">.nsi</span>, <span class="mono">.iss</span>, shell wrappers, or Electron UI templates and regenerate every installer locally.
+              </p>
+            </div>
+            <ul class="bento-list">
+              <li>Windows specs: <span class="mono">workshop_windows.spec</span>, <span class="mono">workshop_installer.nsi</span>, <span class="mono">workshop_installer.iss</span></li>
+              <li>macOS specs: <span class="mono">build_macos_dmg.py</span>, <span class="mono">build_macos_dmg.sh</span>, <span class="mono">workshop_macos.spec</span></li>
+              <li>Linux specs: <span class="mono">build_linux_packages.py</span>, <span class="mono">install_linux.sh</span>, <span class="mono">WorkshopCMS.AppDir</span></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="build" class="section">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2 class="section-title">03. Clone, Run &amp; Rebuild from Source</h2>
+            <p class="section-sub">Reproduce every installer or launch the desktop controller directly from the open-source repository.</p>
+          </div>
+        </div>
+
+        <div class="cmd-list">
+          <div class="cmd-box">
+            <div>
+              <div class="cmd-label">Clone the Open-Source Repository</div>
+              <div class="cmd-code">git clone https://github.com/biswakosh/BLACK-TIGER.git &amp;&amp; cd BLACK-TIGER</div>
+            </div>
+            <button type="button" class="copy-btn" data-copy="git clone https://github.com/biswakosh/BLACK-TIGER.git && cd BLACK-TIGER">Copy Command</button>
+          </div>
+
+          <div class="cmd-box">
+            <div>
+              <div class="cmd-label">Launch Cross-Platform Desktop Controller (Zero External Pip Dependencies)</div>
+              <div class="cmd-code">python3 Desktop/workshop_desktop.py --worldwide</div>
+            </div>
+            <button type="button" class="copy-btn" data-copy="python3 Desktop/workshop_desktop.py --worldwide">Copy Command</button>
+          </div>
+
+          <div class="cmd-box">
+            <div>
+              <div class="cmd-label">Rebuild All Host-Supported Desktop Packages Inside Desktop/</div>
+              <div class="cmd-code">python3 Desktop/build_all.py</div>
+            </div>
+            <button type="button" class="copy-btn" data-copy="python3 Desktop/build_all.py">Copy Command</button>
+          </div>
+
+          <div class="cmd-box">
+            <div>
+              <div class="cmd-label">Install Debian / Ubuntu Package on Linux</div>
+              <div class="cmd-code">sudo dpkg -i Desktop/linux/workshop-cms_6.9.0_amd64.deb</div>
+            </div>
+            <button type="button" class="copy-btn" data-copy="sudo dpkg -i Desktop/linux/workshop-cms_6.9.0_amd64.deb">Copy Command</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="checksums" class="section">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2 class="section-title">04. SHA-256 Verification Manifest</h2>
+            <p class="section-sub">Verify cryptographic digests before executing any standalone release binary.</p>
+          </div>
+        </div>
+
+        <div class="catalog-wrap">
+          <table class="catalog-table">
+            <thead>
+              <tr>
+                <th>Artifact Path</th>
+                <th>SHA-256 Digest</th>
+                <th>Verify</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="mono">Desktop/BLACK-TIGER.exe</td>
+                <td class="mono">170bdd50967bd7dd4f24a5b5eb948170abd6b76a0b52cdfbca7638cdfbd7ee10</td>
+                <td><button type="button" class="copy-btn" data-copy="170bdd50967bd7dd4f24a5b5eb948170abd6b76a0b52cdfbca7638cdfbd7ee10">Copy Hash</button></td>
+              </tr>
+              <tr>
+                <td class="mono">Desktop/BLACK-TIGER-Setup-4.0.0-x64.exe</td>
+                <td class="mono">8656b7be1c1acfe7252241a775385d82f5fa634dbeec9e9457a353719ca225e8</td>
+                <td><button type="button" class="copy-btn" data-copy="8656b7be1c1acfe7252241a775385d82f5fa634dbeec9e9457a353719ca225e8">Copy Hash</button></td>
+              </tr>
+              <tr>
+                <td class="mono">Desktop/windows/Workshop-CMS-Setup-6.9.0-x64.exe</td>
+                <td class="mono">bcfabd48ba954d1d2f84e5819ddeed6cc32f70b28b6f87265105f896f4291e31</td>
+                <td><button type="button" class="copy-btn" data-copy="bcfabd48ba954d1d2f84e5819ddeed6cc32f70b28b6f87265105f896f4291e31">Copy Hash</button></td>
+              </tr>
+              <tr>
+                <td class="mono">Desktop/windows/WorkshopCMS.exe</td>
+                <td class="mono">95539f4133d54a1cdb0c98abb6fd6cebcb4a81c9a0e74c2abd36e46e5154b696</td>
+                <td><button type="button" class="copy-btn" data-copy="95539f4133d54a1cdb0c98abb6fd6cebcb4a81c9a0e74c2abd36e46e5154b696">Copy Hash</button></td>
+              </tr>
+              <tr>
+                <td class="mono">Desktop/macos/Workshop-CMS-6.9.0-macOS.dmg</td>
+                <td class="mono">f9d4bfe4168a0a6efdfbf569e46d320e2b9a7059210571bd6b164f4a7d4f83aa</td>
+                <td><button type="button" class="copy-btn" data-copy="f9d4bfe4168a0a6efdfbf569e46d320e2b9a7059210571bd6b164f4a7d4f83aa">Copy Hash</button></td>
+              </tr>
+              <tr>
+                <td class="mono">Desktop/linux/workshop-cms_6.9.0_amd64.deb</td>
+                <td class="mono">4da2bc3beca837784e82119ba2d1edc2272bb92fcd5136f8ab40082dea18caf6</td>
+                <td><button type="button" class="copy-btn" data-copy="4da2bc3beca837784e82119ba2d1edc2272bb92fcd5136f8ab40082dea18caf6">Copy Hash</button></td>
+              </tr>
+              <tr>
+                <td class="mono">Desktop/linux/WorkshopCMS-6.9.0-x86_64.AppImage</td>
+                <td class="mono">c0350d94cbca79e6348f4ce8ad32e643f004efd6221809d3f4ce8ad32e643f</td>
+                <td><button type="button" class="copy-btn" data-copy="c0350d94cbca79e6348f4ce8ad32e643f004efd6221809d3f4ce8ad32e643f">Copy Hash</button></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section id="license" class="section" style="border-bottom: none;">
+      <div class="container">
+        <div class="bento-grid">
+          <div class="bento-card span-8">
+            <div class="bento-kicker">Open-Source Governance &amp; Contributions</div>
+            <h2 class="section-title">Released Free &amp; Open Source on GitHub</h2>
+            <p class="bento-body" style="margin-bottom: 0;">
+              All desktop launchers, platform installers, Electron UI wrappers, and packaging tools in <span class="mono">Desktop/</span> are open source under GPLv2+ (with bundled GNU Wget v1.25.0 under GPLv3+). Authored by Delowar Hossen Pathan (<span class="mono">biswakosh</span>) and contributors. Inspect the code, fork the repository, and build custom installers freely while preserving origin attribution.
+            </p>
+          </div>
+
+          <div class="bento-card span-4" style="justify-content: center; gap: 14px;">
+            <a href="https://github.com/biswakosh/BLACK-TIGER" target="_blank" rel="noopener" class="btn-primary">BLACK TIGER GitHub Repo</a>
+            <a href="https://github.com/biswakosh/Workshop" target="_blank" rel="noopener" class="btn-secondary">Workshop CMS GitHub Repo</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-grid">
+      <div>BLACK TIGER &amp; Workshop CMS Open-Source Desktop Suite &middot; Authored by Delowar Hossen Pathan (biswakosh)</div>
+      <div class="footer-links">
+        <a href="https://github.com/biswakosh/BLACK-TIGER" target="_blank" rel="noopener">GitHub (BLACK TIGER)</a>
+        <a href="https://github.com/biswakosh/Workshop" target="_blank" rel="noopener">GitHub (Workshop)</a>
+        <a href="#checksums">SHA-256 Checksums</a>
+        <a href="#build">Build Instructions</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var filterButtons = document.querySelectorAll('.filter-btn');
+      var catalogRows = document.querySelectorAll('#catalog-tbody tr');
+
+      filterButtons.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var target = btn.getAttribute('data-filter') || 'all';
+          filterButtons.forEach(function (b) {
+            b.classList.toggle('is-active', b === btn);
+          });
+          catalogRows.forEach(function (row) {
+            var plat = row.getAttribute('data-platform');
+            row.style.display = (target === 'all' || plat === target) ? '' : 'none';
+          });
+        });
+      });
+
+      var copyButtons = document.querySelectorAll('.copy-btn');
+      copyButtons.forEach(function (btn) {
+        var defaultText = btn.textContent;
+        btn.addEventListener('click', function () {
+          var text = btn.getAttribute('data-copy') || '';
+          if (!text) return;
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(text).then(function () {
+              btn.textContent = 'Copied';
+              btn.classList.add('is-copied');
+              setTimeout(function () {
+                btn.textContent = defaultText;
+                btn.classList.remove('is-copied');
+              }, 1600);
+            });
+          } else {
+            var ta = document.createElement('textarea');
+            ta.value = text;
+            ta.style.position = 'fixed';
+            ta.style.opacity = '0';
+            document.body.appendChild(ta);
+            ta.select();
+            try {
+              document.execCommand('copy');
+              btn.textContent = 'Copied';
+              btn.classList.add('is-copied');
+              setTimeout(function () {
+                btn.textContent = defaultText;
+                btn.classList.remove('is-copied');
+              }, 1600);
+            } finally {
+              document.body.removeChild(ta);
+            }
+          }
+        });
+      });
+
+      // Resolve relative download links gracefully across localhost Workshop server, Desktop/, docs/, and GitHub Pages
+      var locPath = window.location.pathname || '';
+      var isWorkshopServer = window.location.protocol.indexOf('http') === 0 &&
+        window.location.hostname.indexOf('github.io') === -1 &&
+        (locPath.indexOf('/docs') === 0 || locPath.indexOf('/github') === 0 || locPath.indexOf('/desktop') === 0);
+
+      document.querySelectorAll('.download-link').forEach(function (a) {
+        var rel = a.getAttribute('data-rel');
+        if (!rel) return;
+        if (isWorkshopServer) {
+          a.setAttribute('href', '/desktop/' + rel);
+          a.setAttribute('download', '');
+        } else if (window.location.protocol === 'file:') {
+          var inDocs = locPath.indexOf('/docs/') !== -1;
+          a.setAttribute('href', (inDocs ? '../Desktop/' : './') + rel);
+        }
+      });
+    })();
+  </script>
+</body>
+</html>

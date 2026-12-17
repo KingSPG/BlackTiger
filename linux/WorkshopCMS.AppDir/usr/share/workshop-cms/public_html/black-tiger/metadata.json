@@ -1,0 +1,6 @@
+{
+  "name": "BLACK TIGER",
+  "description": "Unified AI Cybersecurity, Ethical Hacking & System Intelligence Platform — Think Like an Attacker. Defend Like an Expert.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
